@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+
+    <h1>cosole.log</h1>
+    <script>
+// ===== 1. Arithmetic Operators =====
+
+// 1.1 Total price of items in an e-commerce cart
+const cart = [
+  { name: "shirt", price: 20, qty: 2 },
+  { name: "pants", price: 40, qty: 1 },
+  { name: "hat", price: 15, qty: 3 }
+];
+
+const totalPrice = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+console.log("1.1 Total cart price:", totalPrice.toFixed(2));
+
+// 1.2 Discounted price with a 10% coupon
+const couponRate = 0.10;
+const discountedPrice = totalPrice * (1 - couponRate);
+console.log("1.2 Price after 10% coupon:", discountedPrice.toFixed(2));
+
+// 1.3 Total bill including 18% tax
+const taxRate = 0.18;
+const totalWithTax = discountedPrice * (1 + taxRate);
+console.log("1.3 Total with 18% tax:", totalWithTax.toFixed(2));
+
+// 1.4 BMI calculator
+function calcBMI(weightKg, heightM) {
+  if (heightM <= 0) throw new Error("Height must be greater than zero.");
+  return +(weightKg / (heightM ** 2)).toFixed(2);
+}
+console.log("1.4 BMI:", calcBMI(70, 1.75));
+
+// 1.5 Monthly salary after deducting tax
+function netSalary(grossMonthly, taxPercent = 20) {
+  return +(grossMonthly * (1 - taxPercent / 100)).toFixed(2);
+}
+console.log("1.5 Net salary:", netSalary(5000, 20));
+
+// 1.6 Average rating from 5 user ratings
+const ratings = [4, 5, 3, 4, 5];
+const averageRating = ratings.reduce((a, b) => a + b, 0) / ratings.length;
+console.log("1.6 Average rating:", averageRating.toFixed(2));
+
+// 1.7 Shopping delivery charge calculator depending on order amount
+function deliveryCharge(subtotal) {
+  if (subtotal > 200) return 0;
+  if (subtotal > 100) return 5;
+  return 10;
+}
+console.log("1.7 Delivery charge for 120:", deliveryCharge(120));
+
+// 1.8 Simple interest calculator
+function simpleInterest(principal, ratePercent, years) {
+  return +(principal * (ratePercent / 100) * years).toFixed(2);
+}
+console.log("1.8 Simple interest:", simpleInterest(1000, 5, 2));
+
+// 1.9 Remaining balance after a user withdraws money
+function remainingBalance(balance, withdrawal) {
+  if (withdrawal > balance) throw new Error("Insufficient funds");
+  return +(balance - withdrawal).toFixed(2);
+}
+console.log("1.9 Remaining balance:", remainingBalance(500, 120));
+
+// 1.10 Time converter: minutes into hours and minutes
+function convertMinutes(totalMinutes) {
+  const hours = Math.floor(totalMinutes / 60);
+  const minutes = totalMinutes % 60;
+  return { hours, minutes };
+}
+console.log("1.10 Convert 135 min:", convertMinutes(135));
+
+// ===== 2. If-Else Statements =====
+
+// 2.1 Login system check username and password
+function login(username, password) {
+  const validUser = "admin";
+  const validPass = "pass123";
+  if (username === validUser && password === validPass) {
+    return "Login successful";
+  }
+  return "Invalid username or password";
+}
+console.log("2.1 Login:", login("admin", "pass123"));
+
+// 2.2 Age restriction check (block under 18)
+function ageCheck(age) {
+  return age >= 18 ? "Access allowed" : "Access denied (under 18)";
+}
+console.log("2.2 Age check (17):", ageCheck(17));
+
+// 2.3 Discount system for online store
+function orderDiscount(orderTotal) {
+  if (orderTotal > 200) return 0.20;
+  if (orderTotal > 100) return 0.10;
+  return 0;
+}
+const orderTotal = 250;
+const discount = orderDiscount(orderTotal);
+console.log("2.3 Discount:", discount * 100 + "%", "Final total:", (orderTotal * (1 - discount)).toFixed(2));
+
+// 2.4 Grade check for students
+function gradeFromMarks(marks) {
+  if (marks >= 90) return "A";
+  if (marks >= 75) return "B";
+  if (marks >= 60) return "C";
+  return "Fail";
+}
+console.log("2.4 Grade for 82:", gradeFromMarks(82));
+
+// 2.5 Weather advisory system
+function weatherAdvisory(tempC, condition = "clear") {
+  if (condition.toLowerCase() === "rainy") return "Carry an umbrella.";
+  if (tempC >= 30) return "It's hot. Stay hydrated.";
+  if (tempC <= 10) return "It's cold. Dress warm.";
+  return "Weather is moderate.";
+}
+console.log("2.5 Weather advice (8C, cloudy):", weatherAdvisory(8, "cloudy"));
+</script>
+</body>
+</html>
